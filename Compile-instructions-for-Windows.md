@@ -19,7 +19,7 @@ _Therefore we use a fork where the bug in generating the op.h files has already 
 Clone the MXNet library:
 
 ```
-$ git clone https://github.com/Vigilans/incubator-mxnet.git  --recursive```
+$ git clone https://github.com/Vigilans/incubator-mxnet.git  --recursive
 $ git checkout patch-1
 ```
 
