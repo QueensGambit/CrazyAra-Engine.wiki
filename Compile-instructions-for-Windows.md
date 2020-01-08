@@ -18,6 +18,11 @@ Clone the MXNet library:
 git clone https://github.com/apache/incubator-mxnet --recursive
 ```
 
+Make sure that `msbuild.exe` is found from the command line:
+* Windows->Edit System Environment Variables: Path
+* add `C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\MSBuild\15.0\Bin`
+
+
 Configure the library with the options you need (e.g. CUDA, CUDNN). Building with OpenCV is not required:
 ```bash
 mkdir build
@@ -34,10 +39,10 @@ cmake -G "Visual Studio 15 2017 Win64" -T cuda=10.1,host=x64^
 ```
 ### MKL-Backend
 ```bash
-cmake -G "Visual Studio 15 2017 Win64" -T host=x64^
- -DCMAKE_BUILD_TYPE=Release -DUSE_CUDA=0 -DUSE_CUDNN=0 -DUSE_CPP_PACKAGE=1^
- -DUSE_NVRTC=1 -DUSE_OPENCV=0 -DUSE_OPENMP=1 -DUSE_BLAS=open -DUSE_LAPACK=1^
- -DUSE_DIST_KVSTORE=0^ ..
+cmake -G "Visual Studio 15 Win64" -DUSE_CUDA=0 -DUSE_CUDNN=0 -DUSE_NVRTC=0 -DUSE_CPP_PACKAGE=1^
+-DUSE_OPENCV=0 -DUSE_OPENMP=1 -DUSE_PROFILER=1 -DUSE_BLAS=mkl -DUSE_LAPACK=1 -DUSE_DIST_KVSTORE=0^
+-DCUDA_ARCH_NAME=All -DUSE_MKLDNN=1 -DCMAKE_BUILD_TYPE=Release^
+-DMKL_ROOT="C:\Program Files (x86)\IntelSWTools\compilers_and_libraries\windows\mkl" ..
 ```
 
 Start the building process:
