@@ -38,6 +38,7 @@ cmake -G "Visual Studio 15 2017 Win64" -T cuda=10.1,host=x64^
  -DCUDNN_LIBRARY="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v10.1\lib\x64\cudnn.lib" ..
 ```
 ### MKL-Backend
+* MKL: https://github.com/apache/incubator-mxnet/blob/e65fc4bee5b8602b38ba2e419a4ea2e5ce5b7e9a/docs/python_docs/python/tutorials/performance/backend/mkldnn/mkldnn_readme.md
 ```bash
 cmake -G "Visual Studio 15 Win64" -DUSE_CUDA=0 -DUSE_CUDNN=0 -DUSE_NVRTC=0^
  -DUSE_CPP_PACKAGE=1 -DUSE_OPENCV=0 -DUSE_OPENMP=1 -DUSE_PROFILER=1^
